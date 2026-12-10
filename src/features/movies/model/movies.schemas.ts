@@ -1,0 +1,18 @@
+import { z } from "zod"
+
+export const movieSchema = z.object({
+  id: z.number().int().nonnegative(),
+  poster_path: z.string().nullable(),
+  title: z.string(),
+  vote_average: z.number().nonnegative(),
+})
+
+export const moviesResponseSchema = z.object({
+  page: z.number().int().positive(),
+  results: z.array(movieSchema),
+  total_pages: z.number().int().nonnegative(),
+  total_results: z.number().int().nonnegative(),
+})
+
+export type Movie = z.infer<typeof movieSchema>
+export type MoviesResponse = z.infer<typeof moviesResponseSchema>
