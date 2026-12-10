@@ -1,3 +1,18 @@
+import { useFetchPopularMoviesQuery } from "@/features/movies/api/moviesApi"
+import { MovieCard } from "@/features/movies/ui/MovieCard/MovieCard"
+import styles from "./MainPage.module.css"
+
 export const MainPage = () => {
-  return <div>Main</div>
+  const { data } = useFetchPopularMoviesQuery()
+
+  return (
+    <div>
+      <div>Main</div>
+      <div className={styles.grid}>
+        {data?.results.map((movie) => (
+          <MovieCard movie={movie} key={movie.id} />
+        ))}
+      </div>
+    </div>
+  )
 }
