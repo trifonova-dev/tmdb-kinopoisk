@@ -1,5 +1,5 @@
 import type { Movie } from "@/features/movies/model/movies.schemas"
-import { IMAGE_BASE_URL } from "@/common/constants"
+import { IMAGE_BASE_URL, NO_IMAGE_BASE_URL } from "@/common/constants"
 import styles from "./MovieCard.module.css"
 
 export type MovieCardProps = {
@@ -19,19 +19,21 @@ const getRatingLevel = (voteAverage: number): RatingLevel => {
 }
 
 export const MovieCard = ({ movie }: MovieCardProps) => {
+  const { title, poster_path, vote_average } = movie
+
+  const posterUrl = poster_path
+    ? `${IMAGE_BASE_URL}/w500${poster_path}`
+    : NO_IMAGE_BASE_URL
+
   return (
     <div className={styles.card}>
       <div className={styles.posterWrapper}>
-        <img
-          src={`${IMAGE_BASE_URL}/w500${movie.poster_path}`}
-          alt={movie.title}
-          className={styles.poster}
-        />
-        <span className={`${styles.badge} ${styles[getRatingLevel(movie.vote_average)]}`}>
-          {movie.vote_average.toFixed(1)}
+        <img src={posterUrl} alt={title} className={styles.poster} />
+        <span className={`${styles.badge} ${styles[getRatingLevel(vote_average)]}`}>
+          {vote_average.toFixed(1)}
         </span>
       </div>
-      <h3 className={styles.title}>{movie.title}</h3>
+      <h3 className={styles.title}>{title}</h3>
     </div>
   )
 }
