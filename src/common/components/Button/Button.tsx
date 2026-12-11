@@ -7,6 +7,7 @@ export type ButtonProps = {
   disabled?: boolean
   type?: "button" | "submit" | "reset"
   variant?: "primary" | "secondary" | "icon"
+  className?: string
 }
 export const Button = ({
   children,
@@ -14,13 +15,14 @@ export const Button = ({
   type = "button",
   onClick,
   variant = "primary",
+  className = "",
 }: ButtonProps) => {
   return (
     <button
       type={type}
       disabled={disabled}
       onClick={onClick}
-      className={`${styles.button} ${styles[variant]}`}
+      className={`${styles.button} ${styles[variant]} ${className}`}
     >
       {children}
     </button>
