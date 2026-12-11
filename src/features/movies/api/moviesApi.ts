@@ -3,15 +3,16 @@ import {
   type MoviesResponse,
   moviesResponseSchema,
 } from "@/features/movies/model/movies.schemas"
+import type { MovieCategory } from "@/features/movies/api/moviesApi.types"
 
 export const moviesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    fetchPopularMovies: build.query<MoviesResponse, void>({
-      query: () => ({
-        url: "/movie/popular",
+    fetchMoviesByCategory: build.query<MoviesResponse, MovieCategory>({
+      query: (category) => ({
+        url: `/movie/${category}`,
       }),
       responseSchema: moviesResponseSchema,
     }),
   }),
 })
-export const { useFetchPopularMoviesQuery } = moviesApi
+export const { useFetchMoviesByCategoryQuery } = moviesApi
