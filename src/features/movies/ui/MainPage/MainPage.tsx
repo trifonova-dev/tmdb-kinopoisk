@@ -1,9 +1,9 @@
-import { useFetchPopularMoviesQuery } from "@/features/movies/api/moviesApi"
+import { useFetchMoviesByCategoryQuery } from "@/features/movies/api/moviesApi"
 import { MovieCard } from "@/features/movies/ui/MovieCard/MovieCard"
 import styles from "./MainPage.module.css"
 
 export const MainPage = () => {
-  const { data } = useFetchPopularMoviesQuery()
+  const { data } = useFetchMoviesByCategoryQuery("popular")
 
   return (
     <div>
