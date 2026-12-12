@@ -1,6 +1,7 @@
 import { baseApi } from "@/app/baseApi"
 import {
   type MovieDetails,
+  movieDetailsSchema,
   type MoviesResponse,
   moviesResponseSchema,
 } from "@/features/movies/model/movies.schemas"
@@ -18,6 +19,7 @@ export const moviesApi = baseApi.injectEndpoints({
       query: (movieId) => ({
         url: `/movie/${movieId}`,
       }),
+      responseSchema: movieDetailsSchema,
     }),
   }),
 })
