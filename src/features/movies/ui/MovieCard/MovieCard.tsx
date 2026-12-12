@@ -1,10 +1,10 @@
 import type { Movie } from "@/features/movies/model/movies.schemas"
-import { IMAGE_BASE_URL, NO_IMAGE_BASE_URL } from "@/common/constants"
 import styles from "./MovieCard.module.css"
 import { generatePath, Link } from "react-router"
 import { Path } from "@/common/routing"
 import { Button } from "@/common/components"
 import { useFavorite } from "@/features/favorites/lib/useFavorite"
+import { getPosterUrl } from "@/features/movies/lib"
 
 export type MovieCardProps = {
   movie: Movie
@@ -27,9 +27,7 @@ export const MovieCard = ({ movie }: MovieCardProps) => {
 
   const { isFavorite, toggleFavorite } = useFavorite(movie)
 
-  const posterUrl = poster_path
-    ? `${IMAGE_BASE_URL}/w500${poster_path}`
-    : NO_IMAGE_BASE_URL
+  const posterUrl = getPosterUrl(poster_path, "w500")
 
   return (
     <div className={styles.card}>
