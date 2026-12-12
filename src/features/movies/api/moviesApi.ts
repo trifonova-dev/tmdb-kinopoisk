@@ -1,5 +1,6 @@
 import { baseApi } from "@/app/baseApi"
 import {
+  type MovieDetails,
   type MoviesResponse,
   moviesResponseSchema,
 } from "@/features/movies/model/movies.schemas"
@@ -13,6 +14,11 @@ export const moviesApi = baseApi.injectEndpoints({
       }),
       responseSchema: moviesResponseSchema,
     }),
+    fetchMovieDetails: build.query<MovieDetails, string>({
+      query: (movieId) => ({
+        url: `/movie/${movieId}`,
+      }),
+    }),
   }),
 })
-export const { useFetchMoviesByCategoryQuery } = moviesApi
+export const { useFetchMoviesByCategoryQuery, useFetchMovieDetailsQuery } = moviesApi
