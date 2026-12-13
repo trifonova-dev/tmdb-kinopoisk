@@ -5,6 +5,7 @@ import styles from "./MovieDetailsPage.module.css"
 import { formatRuntime, getImageUrl } from "@/features/movies/lib"
 import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge"
 import { MovieCast } from "@/features/movies/ui/MovieDetailsPage/MovieCast/MovieCast"
+import { SimilarMovies } from "@/features/movies/ui/MovieDetailsPage/SimilarMovies/SimilarMovies"
 
 export const MovieDetailsPage = () => {
   const { movieId } = useParams()
@@ -44,6 +45,7 @@ export const MovieDetailsPage = () => {
         </ul>
       </div>
       <MovieCast movieId={movieId} />
+      <SimilarMovies movieId={movieId} />
     </div>
   )
 }
