@@ -31,10 +31,17 @@ export const moviesApi = baseApi.injectEndpoints({
       }),
       responseSchema: creditsResponseSchema,
     }),
+    fetchSimilarMovies: build.query<MoviesResponse, string>({
+      query: (movieId) => ({
+        url: `/movie/${movieId}/similar`,
+      }),
+      responseSchema: moviesResponseSchema,
+    }),
   }),
 })
 export const {
   useFetchMoviesByCategoryQuery,
   useFetchMovieDetailsQuery,
   useFetchMovieCreditsQuery,
+  useFetchSimilarMoviesQuery,
 } = moviesApi
