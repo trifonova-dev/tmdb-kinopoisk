@@ -28,32 +28,6 @@
     object-fit: cover;
 }
 
-.badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    min-width: 40px;
-    padding: 4px 8px;
-    border-radius: var(--radius-pill);
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-}
-
-.high {
-    background-color: #21d07a;
-    color: #04121a;
-}
-
-.medium {
-    background-color: #d2d531;
-    color: #04121a;
-}
-
-.low {
-    background-color: #db2360;
-    color: #ffffff;
-}
 
 .title {
     font-size: 15px;
@@ -91,4 +65,10 @@
 
 .card .favorite.favoriteActive {
     color: #ff4d6d;
+}
+
+.badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
 }
