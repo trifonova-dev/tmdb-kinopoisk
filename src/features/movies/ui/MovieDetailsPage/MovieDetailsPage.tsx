@@ -1,4 +1,4 @@
-import { useParams } from "react-router"
+import { useNavigate, useParams } from "react-router"
 import { useFetchMovieDetailsQuery } from "@/features/movies/api/moviesApi"
 import { skipToken } from "@reduxjs/toolkit/query"
 import styles from "./MovieDetailsPage.module.css"
@@ -6,10 +6,16 @@ import { formatRuntime, getImageUrl } from "@/features/movies/lib"
 import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge"
 import { MovieCast } from "@/features/movies/ui/MovieDetailsPage/MovieCast/MovieCast"
 import { SimilarMovies } from "@/features/movies/ui/MovieDetailsPage/SimilarMovies/SimilarMovies"
+import { Button } from "@/common/components"
 
 export const MovieDetailsPage = () => {
   const { movieId } = useParams()
   const { data } = useFetchMovieDetailsQuery(movieId ?? skipToken)
+  const navigate = useNavigate()
+
+  const handleBackClick = () => {
+    navigate(-1)
+  }
 
   if (!data || !movieId) return <p>Loading...</p>
   const posterUrl = getImageUrl({
@@ -19,6 +25,13 @@ export const MovieDetailsPage = () => {
 
   return (
     <div className={styles.page}>
+      <Button
+        onClick={handleBackClick}
+        className={styles.back}
+        variant="secondary"
+      >
+        ← Back
+      </Button>
       <img
         src={posterUrl}
         alt={data.title}
