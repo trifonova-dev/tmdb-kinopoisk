@@ -2,15 +2,19 @@ import { useParams } from "react-router"
 import { useFetchMovieDetailsQuery } from "@/features/movies/api/moviesApi"
 import { skipToken } from "@reduxjs/toolkit/query"
 import styles from "./MovieDetailsPage.module.css"
-import { formatRuntime, getPosterUrl } from "@/features/movies/lib"
+import { formatRuntime, getImageUrl } from "@/features/movies/lib"
 import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge"
+import { MovieCast } from "@/features/movies/ui/MovieDetailsPage/MovieCast/MovieCast"
 
 export const MovieDetailsPage = () => {
   const { movieId } = useParams()
   const { data } = useFetchMovieDetailsQuery(movieId ?? skipToken)
 
-  if (!data) return <p>Loading...</p>
-  const posterUrl = getPosterUrl(data.poster_path, "w780")
+  if (!data || !movieId) return <p>Loading...</p>
+  const posterUrl = getImageUrl({
+    path: data.poster_path,
+    width: "w780",
+  })
 
   return (
     <div className={styles.page}>
@@ -19,7 +23,6 @@ export const MovieDetailsPage = () => {
         alt={data.title}
         className={styles.poster}
       />
-
       <div className={styles.info}>
         <h1 className={styles.title}>{data.title}</h1>
 
@@ -40,31 +43,7 @@ export const MovieDetailsPage = () => {
           ))}
         </ul>
       </div>
+      <MovieCast movieId={movieId} />
     </div>
   )
-  //   <div className={styles.page}>
-  //     <img
-  //       src={posterUrl}
-  //       alt={data.title}
-  //       className={styles.poster}
-  //     />
-  //
-  //     <div className={styles.info}>
-  //       <h1 className={styles.title}>{data.title}</h1>
-  //       <span>{data.release_date}</span>
-  //       <RatingBadge vote_average={data.vote_average} />
-  //       <span>{data.runtime}</span>
-  //     </div>
-  //
-  //     <ul className={styles.genres}>
-  //       {data.genres.map((genre) => (
-  //         <li key={genre.id} className={styles.genre}>
-  //           {genre.name}
-  //         </li>
-  //       ))}
-  //     </ul>
-  //
-  //     <p className={styles.overview}>{data.overview}</p>
-  //   </div>
-  // )
 }

@@ -4,7 +4,7 @@ import { generatePath, Link } from "react-router"
 import { Path } from "@/common/routing"
 import { Button } from "@/common/components"
 import { useFavorite } from "@/features/favorites/lib/useFavorite"
-import { getPosterUrl } from "@/features/movies/lib"
+import { getImageUrl } from "@/features/movies/lib"
 import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge"
 
 export type MovieCardProps = {
@@ -16,7 +16,7 @@ export const MovieCard = ({ movie }: MovieCardProps) => {
 
   const { isFavorite, toggleFavorite } = useFavorite(movie)
 
-  const posterUrl = getPosterUrl(poster_path, "w500")
+  const posterUrl = getImageUrl({ path: poster_path, width: "w500" })
 
   return (
     <div className={styles.card}>
