@@ -1,6 +1,9 @@
 # TMDB Kinopoisk
 
-A web application for searching and browsing movie information. Data is provided by the [TMDB API](https://developer.themoviedb.org/docs).
+**Live demo:** https://tmdb-kinopoisk-psi.vercel.app
+
+A web application for searching and browsing movie information. Data is provided by
+the [TMDB API](https://developer.themoviedb.org/docs).
 
 > Work in progress.
 
@@ -54,11 +57,5 @@ A web application for searching and browsing movie information. Data is provided
    ```bash
    pnpm dev
    ```
-
-## Demo
-
-The Vercel link will be added after deployment.
-
----
 
 Data courtesy of [TMDB](https://www.themoviedb.org/).
