@@ -1,0 +1,1 @@
+export { getPageNumber } from "./getPageNumber"

@@ -14,7 +14,10 @@ export const MoviesSection = ({
   title,
   category,
 }: MoviesSectionProps) => {
-  const { data } = useFetchMoviesByCategoryQuery(category)
+  const { data } = useFetchMoviesByCategoryQuery({
+    category,
+    page: 1,
+  })
   const viewMoreUrl = `${Path.CategoryPage}?category=${category}`
 
   return (

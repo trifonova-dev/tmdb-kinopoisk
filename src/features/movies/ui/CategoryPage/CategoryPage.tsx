@@ -7,11 +7,17 @@ import {
 } from "@/features/movies/lib"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import styles from "./CategoryPage.module.css"
+import { getPageNumber } from "@/common/utils"
 
 export const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const category = getMovieCategory(searchParams.get("category"))
-  const { data } = useFetchMoviesByCategoryQuery(category)
+  const page = getPageNumber(searchParams.get("page"))
+
+  const { data } = useFetchMoviesByCategoryQuery({
+    category,
+    page,
+  })
 
   const categoryTitle = movieCategories.find(
     (movieCategory) => movieCategory.value === category,
