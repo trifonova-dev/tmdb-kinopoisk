@@ -8,6 +8,8 @@ import {
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import styles from "./CategoryPage.module.css"
 import { getPageNumber } from "@/common/utils"
+import { Pagination } from "@/common/components/Pagination/Pagination"
+import { TMDB_MAX_PAGE } from "@/common/constants"
 
 export const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -19,9 +21,16 @@ export const CategoryPage = () => {
     page,
   })
 
+  const pagesCount = Math.min(data?.total_pages ?? 0, TMDB_MAX_PAGE)
+
   const categoryTitle = movieCategories.find(
     (movieCategory) => movieCategory.value === category,
   )?.label
+
+  const handlePageChange = (newPage: number) => {
+    setSearchParams({ category, page: String(newPage) })
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  }
 
   return (
     <div className={styles.page}>
@@ -49,6 +58,11 @@ export const CategoryPage = () => {
       ) : (
         <span>Loading...</span>
       )}
+      <Pagination
+        currentPage={page}
+        setCurrentPage={handlePageChange}
+        pagesCount={pagesCount}
+      />
     </div>
   )
 }
