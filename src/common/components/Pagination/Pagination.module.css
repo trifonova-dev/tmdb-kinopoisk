@@ -1,0 +1,20 @@
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.pageButton {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid rgba(127, 127, 127, 0.6);
+    border-radius: var(--radius-pill);
+    background-color: rgba(127, 127, 127, 0.1);
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+}
