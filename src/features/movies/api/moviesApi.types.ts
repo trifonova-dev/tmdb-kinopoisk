@@ -1,1 +1,7 @@
-export type MovieCategory = "popular" | "top_rated" | "upcoming" | "now_playing"
+export type MovieCategory =
+  "popular" | "top_rated" | "upcoming" | "now_playing"
+
+export type FetchMoviesByCategoryArgs = {
+  category: MovieCategory
+  page: number
+}

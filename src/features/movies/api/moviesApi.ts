@@ -7,18 +7,20 @@ import {
   type MoviesResponse,
   moviesResponseSchema,
 } from "@/features/movies/model/movies.schemas"
-import type { MovieCategory } from "@/features/movies/api/moviesApi.types"
+import type { FetchMoviesByCategoryArgs } from "@/features/movies/api/moviesApi.types"
 
 export const moviesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    fetchMoviesByCategory: build.query<MoviesResponse, MovieCategory>(
-      {
-        query: (category) => ({
-          url: `/movie/${category}`,
-        }),
-        responseSchema: moviesResponseSchema,
-      },
-    ),
+    fetchMoviesByCategory: build.query<
+      MoviesResponse,
+      FetchMoviesByCategoryArgs
+    >({
+      query: ({ category, page }) => ({
+        url: `/movie/${category}`,
+        params: { page },
+      }),
+      responseSchema: moviesResponseSchema,
+    }),
     fetchMovieDetails: build.query<MovieDetails, string>({
       query: (movieId) => ({
         url: `/movie/${movieId}`,

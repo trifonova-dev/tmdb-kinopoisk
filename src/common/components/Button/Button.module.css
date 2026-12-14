@@ -1,3 +1,45 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.primary:hover:enabled {
+    filter: brightness(1.1);
+}
+
+.secondary {
+    border-color: var(--color-border);
+    background-color: transparent;
+    color: var(--color-text);
+}
+
+.secondary:hover:enabled {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
 .icon {
     display: flex;
     align-items: center;
