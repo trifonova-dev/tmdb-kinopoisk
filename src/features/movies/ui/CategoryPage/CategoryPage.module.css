@@ -1,0 +1,26 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.categories .categoryButton {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+}
