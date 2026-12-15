@@ -3,6 +3,8 @@ import { type SubmitEvent, useState } from "react"
 import { getImageUrl } from "@/features/movies/lib"
 import { Button } from "@/common/components"
 import styles from "./WelcomeSection.module.css"
+import { useNavigate } from "react-router"
+import { Path } from "@/common/routing"
 
 export const WelcomeSection = () => {
   const { data } = useFetchMoviesByCategoryQuery({
@@ -11,6 +13,7 @@ export const WelcomeSection = () => {
   })
   const [randomValue] = useState(() => Math.random())
   const [searchQuery, setSearchQuery] = useState("")
+  const navigate = useNavigate()
   const randomMovie = data
     ? data.results[Math.floor(randomValue * data.results.length)]
     : undefined
@@ -19,10 +22,14 @@ export const WelcomeSection = () => {
     ? getImageUrl({ path: randomMovie.backdrop_path, width: "w1280" })
     : undefined
 
+  const encodedQuery = encodeURIComponent(searchQuery.trim())
+  const searchPageUrl = `${Path.SearchPage}?query=${encodedQuery}`
+
   const handleSearchSubmit = (
     event: SubmitEvent<HTMLFormElement>,
   ) => {
     event.preventDefault()
+    navigate(searchPageUrl)
   }
 
   return (
