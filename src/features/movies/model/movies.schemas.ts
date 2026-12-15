@@ -5,6 +5,7 @@ export const movieSchema = z.object({
   poster_path: z.string().nullable(),
   title: z.string(),
   vote_average: z.number().nonnegative(),
+  backdrop_path: z.string().nullable(),
 })
 
 export const moviesResponseSchema = z.object({
