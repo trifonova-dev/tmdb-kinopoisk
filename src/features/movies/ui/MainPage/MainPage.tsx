@@ -1,10 +1,12 @@
 import styles from "./MainPage.module.css"
 import { MoviesSection } from "@/features/movies/ui/MainPage/MoviesSection/MoviesSection"
+import { WelcomeSection } from "@/features/movies/ui/MainPage/WelcomeSection/WelcomeSection"
 
 export const MainPage = () => {
   return (
     <div>
       <div className={styles.page}>
+        <WelcomeSection />
         <MoviesSection
           title={"Popular Movies"}
           category={"popular"}
