@@ -4,7 +4,7 @@ export const movieSchema = z.object({
   id: z.number().int().nonnegative(),
   poster_path: z.string().nullable(),
   title: z.string(),
-  vote_average: z.number().nonnegative(),
+  vote_average: z.number().nonnegative().catch(0),
   backdrop_path: z.string().nullable(),
 })
 
