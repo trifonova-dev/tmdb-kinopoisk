@@ -10,3 +10,13 @@ export const movieSortOptions = [
 ] as const
 
 export type MovieSortBy = (typeof movieSortOptions)[number]["value"]
+
+export const getMovieSortBy = (
+  sortByFromUrl: string | null,
+): MovieSortBy => {
+  const sortOption = movieSortOptions.find(
+    (option) => option.value === sortByFromUrl,
+  )
+  if (!sortOption) return "popularity.desc"
+  return sortOption.value
+}
