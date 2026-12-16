@@ -1,5 +1,5 @@
 import { useSearchParams } from "react-router"
-import { Button } from "@/common/components"
+import { Button, Pagination } from "@/common/components"
 import { useFetchMoviesByCategoryQuery } from "@/features/movies/api/moviesApi"
 import {
   getMovieCategory,
@@ -7,14 +7,13 @@ import {
 } from "@/features/movies/lib"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import styles from "./CategoryPage.module.css"
-import { getPageNumber } from "@/common/utils"
-import { Pagination } from "@/common/components/Pagination/Pagination"
 import { TMDB_MAX_PAGE } from "@/common/constants"
+import { usePageParam } from "@/common/hooks"
 
 export const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const category = getMovieCategory(searchParams.get("category"))
-  const page = getPageNumber(searchParams.get("page"))
+  const { page, setPage } = usePageParam()
 
   const { data } = useFetchMoviesByCategoryQuery({
     category,
@@ -26,11 +25,6 @@ export const CategoryPage = () => {
   const categoryTitle = movieCategories.find(
     (movieCategory) => movieCategory.value === category,
   )?.label
-
-  const handlePageChange = (newPage: number) => {
-    setSearchParams({ category, page: String(newPage) })
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
 
   return (
     <div className={styles.page}>
@@ -60,7 +54,7 @@ export const CategoryPage = () => {
       )}
       <Pagination
         currentPage={page}
-        setCurrentPage={handlePageChange}
+        setCurrentPage={setPage}
         pagesCount={pagesCount}
       />
     </div>

@@ -1,0 +1,22 @@
+.searchForm {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 480px;
+}
+
+.searchInput {
+    flex: 1;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+@media (max-width: 600px) {
+    .searchForm {
+        flex-direction: column;
+    }
+}

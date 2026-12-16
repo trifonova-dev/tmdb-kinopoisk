@@ -5,3 +5,8 @@ export type FetchMoviesByCategoryArgs = {
   category: MovieCategory
   page: number
 }
+
+export type SearchMoviesArgs = {
+  page: number
+  searchQuery: string
+}

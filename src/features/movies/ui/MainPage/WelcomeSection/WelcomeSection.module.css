@@ -42,21 +42,6 @@
     opacity: 0.9;
 }
 
-.searchForm {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-    max-width: 480px;
-}
-
-.searchInput {
-    flex: 1;
-    padding: 10px 18px;
-    border: none;
-    border-radius: var(--radius-pill);
-    font-size: 15px;
-}
-
 @media (max-width: 600px) {
     .welcome {
         padding: 32px 24px;
@@ -64,9 +49,5 @@
 
     .title {
         font-size: 32px;
-    }
-
-    .searchForm {
-        flex-direction: column;
     }
 }
