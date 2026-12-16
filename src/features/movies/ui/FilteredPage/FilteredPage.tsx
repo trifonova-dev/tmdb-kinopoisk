@@ -7,6 +7,7 @@ import {
 } from "@/features/movies/lib"
 import { useSearchParams } from "react-router"
 import type { ChangeEvent } from "react"
+import styles from "./FilteredPage.module.css"
 
 export const FilteredPage = () => {
   const { page } = usePageParam()
@@ -32,22 +33,34 @@ export const FilteredPage = () => {
   }
 
   return (
-    <div>
-      <aside>
-        <select value={sortBy} onChange={handleSortChange}>
-          {movieSortOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </aside>
-      <h1>Filtered movies</h1>
-      {data ? (
-        <MoviesGrid movies={data.results} />
-      ) : (
-        <span>Loading...</span>
-      )}
+    <div className={styles.page}>
+      <h1 className={styles.title}>Filtered movies</h1>
+      <div className={styles.layout}>
+        <aside className={styles.filters}>
+          <h2>Filters / Sort</h2>
+          <label className={styles.field}>
+            Sort by
+            <select
+              className={styles.select}
+              value={sortBy}
+              onChange={handleSortChange}
+            >
+              {movieSortOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </aside>
+        <section className={styles.results}>
+          {data ? (
+            <MoviesGrid movies={data.results} />
+          ) : (
+            <span>Loading...</span>
+          )}
+        </section>
+      </div>
     </div>
   )
 }
