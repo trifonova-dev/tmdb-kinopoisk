@@ -1,0 +1,79 @@
+.ratingRange {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.values {
+  opacity: 0.7;
+}
+
+.sliders {
+  position: relative;
+  height: 20px;
+}
+
+.track,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.track {
+  left: 0;
+  right: 0;
+  background-color: rgba(127, 127, 127, 0.3);
+}
+
+.fill {
+  background-color: var(--color-primary, #01b4e4);
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+.slider::-moz-range-track {
+  background: transparent;
+}
+
+.slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-primary, #01b4e4);
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-primary, #01b4e4);
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}

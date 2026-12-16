@@ -8,6 +8,7 @@ import {
 import { useSearchParams } from "react-router"
 import type { ChangeEvent } from "react"
 import styles from "./FilteredPage.module.css"
+import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/RatingRange"
 
 export const FilteredPage = () => {
   const { page } = usePageParam()
@@ -52,6 +53,7 @@ export const FilteredPage = () => {
               ))}
             </select>
           </label>
+          <RatingRange />
         </aside>
         <section className={styles.results}>
           {data ? (
