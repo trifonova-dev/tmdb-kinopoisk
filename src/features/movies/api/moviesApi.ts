@@ -8,6 +8,7 @@ import {
   moviesResponseSchema,
 } from "@/features/movies/model/movies.schemas"
 import type {
+  FetchFilteredMoviesArgs,
   FetchMoviesByCategoryArgs,
   SearchMoviesArgs,
 } from "@/features/movies/api/moviesApi.types"
@@ -28,6 +29,22 @@ export const moviesApi = baseApi.injectEndpoints({
       query: ({ searchQuery, page }) => ({
         url: `/search/movie`,
         params: { page, query: searchQuery },
+      }),
+      responseSchema: moviesResponseSchema,
+    }),
+    fetchFilteredMovies: build.query<
+      MoviesResponse,
+      FetchFilteredMoviesArgs
+    >({
+      query: ({ sortBy, page, genres, ratingFrom, ratingTo }) => ({
+        url: `/discover/movie`,
+        params: {
+          sort_by: sortBy,
+          "vote_average.gte": ratingFrom,
+          "vote_average.lte": ratingTo,
+          with_genres: genres,
+          page,
+        },
       }),
       responseSchema: moviesResponseSchema,
     }),
@@ -57,4 +74,5 @@ export const {
   useFetchMovieCreditsQuery,
   useFetchSimilarMoviesQuery,
   useSearchMoviesQuery,
+  useFetchFilteredMoviesQuery,
 } = moviesApi
