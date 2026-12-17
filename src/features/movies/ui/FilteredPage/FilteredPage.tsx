@@ -1,10 +1,7 @@
 import { useFetchFilteredMoviesQuery } from "@/features/movies/api/moviesApi"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import { usePageParam } from "@/common/hooks"
-import {
-  getMovieSortBy,
-  movieSortOptions,
-} from "@/features/movies/lib"
+import { getMovieSortBy, getRating, movieSortOptions } from "@/features/movies/lib"
 import { useSearchParams } from "react-router"
 import type { ChangeEvent } from "react"
 import styles from "./FilteredPage.module.css"
@@ -16,17 +13,24 @@ export const FilteredPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
   const sortBy = getMovieSortBy(searchParams.get("sortBy"))
 
+  const ratingFrom = getRating({
+    ratingParam: searchParams.get("ratingFrom"),
+    defaultRating: 0,
+  })
+  const ratingTo = getRating({
+    ratingParam: searchParams.get("ratingTo"),
+    defaultRating: 10,
+  })
+
   const { data } = useFetchFilteredMoviesQuery({
     sortBy,
-    ratingFrom: 0,
-    ratingTo: 10,
+    ratingFrom,
+    ratingTo,
     genres: "",
     page,
   })
 
-  const handleSortChange = (
-    event: ChangeEvent<HTMLSelectElement>,
-  ) => {
+  const handleSortChange = (event: ChangeEvent<HTMLSelectElement>) => {
     const newSearchParams = new URLSearchParams(searchParams)
     newSearchParams.delete("page")
     newSearchParams.set("sortBy", event.target.value)
@@ -41,11 +45,7 @@ export const FilteredPage = () => {
           <h2>Filters / Sort</h2>
           <label className={styles.field}>
             Sort by
-            <select
-              className={styles.select}
-              value={sortBy}
-              onChange={handleSortChange}
-            >
+            <select className={styles.select} value={sortBy} onChange={handleSortChange}>
               {movieSortOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -56,11 +56,7 @@ export const FilteredPage = () => {
           <RatingRange />
         </aside>
         <section className={styles.results}>
-          {data ? (
-            <MoviesGrid movies={data.results} />
-          ) : (
-            <span>Loading...</span>
-          )}
+          {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
         </section>
       </div>
     </div>
