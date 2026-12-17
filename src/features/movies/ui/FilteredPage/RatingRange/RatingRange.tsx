@@ -9,9 +9,11 @@ const sliderProps = {
   step: 0.1,
 }
 
-export const RatingRange = () => {
-  const [ratingFrom, setRatingFrom] = useState(0)
-  const [ratingTo, setRatingTo] = useState(10)
+type RatingRangeProps = { initialRatingFrom: number; initialRatingTo: number }
+
+export const RatingRange = ({ initialRatingTo, initialRatingFrom }: RatingRangeProps) => {
+  const [ratingFrom, setRatingFrom] = useState(initialRatingFrom)
+  const [ratingTo, setRatingTo] = useState(initialRatingTo)
 
   const fillStart = ratingFrom * 10
   const fillWidth = (ratingTo - ratingFrom) * 10

@@ -53,7 +53,7 @@ export const FilteredPage = () => {
               ))}
             </select>
           </label>
-          <RatingRange />
+          <RatingRange initialRatingFrom={ratingFrom} initialRatingTo={ratingTo} />
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
