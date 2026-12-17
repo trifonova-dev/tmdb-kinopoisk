@@ -37,6 +37,20 @@ export const FilteredPage = () => {
     setSearchParams(newSearchParams)
   }
 
+  const handleRatingChange = ({
+    ratingFrom,
+    ratingTo,
+  }: {
+    ratingFrom: number
+    ratingTo: number
+  }) => {
+    const newRatingParams = new URLSearchParams(searchParams)
+    newRatingParams.delete("page")
+    newRatingParams.set("ratingFrom", String(ratingFrom))
+    newRatingParams.set("ratingTo", String(ratingTo))
+    setSearchParams(newRatingParams)
+  }
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Filtered movies</h1>
@@ -53,7 +67,11 @@ export const FilteredPage = () => {
               ))}
             </select>
           </label>
-          <RatingRange initialRatingFrom={ratingFrom} initialRatingTo={ratingTo} />
+          <RatingRange
+            initialRatingFrom={ratingFrom}
+            initialRatingTo={ratingTo}
+            onRatingChange={handleRatingChange}
+          />
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}

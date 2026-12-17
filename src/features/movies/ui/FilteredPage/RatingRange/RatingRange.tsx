@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { type ChangeEvent, useState } from "react"
 import styles from "./RatingRange.module.css"
 
 const sliderProps = {
@@ -9,14 +9,38 @@ const sliderProps = {
   step: 0.1,
 }
 
-type RatingRangeProps = { initialRatingFrom: number; initialRatingTo: number }
+type RatingRangeProps = {
+  initialRatingFrom: number
+  initialRatingTo: number
+  onRatingChange: (rating: { ratingFrom: number; ratingTo: number }) => void
+}
 
-export const RatingRange = ({ initialRatingTo, initialRatingFrom }: RatingRangeProps) => {
+export const RatingRange = ({
+  initialRatingTo,
+  initialRatingFrom,
+  onRatingChange,
+}: RatingRangeProps) => {
   const [ratingFrom, setRatingFrom] = useState(initialRatingFrom)
   const [ratingTo, setRatingTo] = useState(initialRatingTo)
 
   const fillStart = ratingFrom * 10
   const fillWidth = (ratingTo - ratingFrom) * 10
+
+  const handleRatingFromChange = (
+    event: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    const newRatingFrom = Math.min(Number(event.target.value), ratingTo)
+    setRatingFrom(newRatingFrom)
+    onRatingChange({ ratingFrom: newRatingFrom, ratingTo })
+  }
+
+  const handleRatingToChange = (
+    event: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    const newRatingTo = Math.max(Number(event.target.value), ratingFrom)
+    setRatingTo(newRatingTo)
+    onRatingChange({ ratingFrom, ratingTo: newRatingTo })
+  }
 
   return (
     <div className={styles.ratingRange}>
@@ -36,20 +60,8 @@ export const RatingRange = ({ initialRatingTo, initialRatingFrom }: RatingRangeP
             width: `${fillWidth}%`,
           }}
         />
-        <input
-          {...sliderProps}
-          value={ratingFrom}
-          onChange={(event) =>
-            setRatingFrom(Math.min(Number(event.target.value), ratingTo))
-          }
-        />
-        <input
-          {...sliderProps}
-          value={ratingTo}
-          onChange={(event) =>
-            setRatingTo(Math.max(Number(event.target.value), ratingFrom))
-          }
-        />
+        <input {...sliderProps} value={ratingFrom} onChange={handleRatingFromChange} />
+        <input {...sliderProps} value={ratingTo} onChange={handleRatingToChange} />
       </div>
     </div>
   )
