@@ -80,7 +80,7 @@ export const FilteredPage = () => {
             initialRatingTo={ratingTo}
             onRatingChange={handleRatingChange}
           />
-          <GenreFilter />
+          <GenreFilter selectedGenreIds={genreIds} />
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}

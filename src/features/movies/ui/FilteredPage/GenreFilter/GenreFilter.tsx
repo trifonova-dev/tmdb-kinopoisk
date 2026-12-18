@@ -2,7 +2,11 @@ import { useFetchGenresQuery } from "@/features/movies/api/moviesApi"
 import { Button } from "@/common/components"
 import styles from "./GenreFilter.module.css"
 
-export const GenreFilter = () => {
+type GenreFilterProps = {
+  selectedGenreIds: number[]
+}
+
+export const GenreFilter = ({ selectedGenreIds }: GenreFilterProps) => {
   const { data } = useFetchGenresQuery()
   return (
     <div className={styles.genreFilter}>
@@ -10,7 +14,11 @@ export const GenreFilter = () => {
       <div className={styles.genres}>
         {data ? (
           data.genres.map((genre) => (
-            <Button key={genre.id} variant="secondary" className={styles.genreButton}>
+            <Button
+              key={genre.id}
+              variant={selectedGenreIds.includes(genre.id) ? "primary" : "secondary"}
+              className={styles.genreButton}
+            >
               {genre.name}
             </Button>
           ))
