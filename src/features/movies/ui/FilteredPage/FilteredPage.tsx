@@ -1,13 +1,12 @@
 import { useFetchFilteredMoviesQuery } from "@/features/movies/api/moviesApi"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import { usePageParam } from "@/common/hooks"
-import { movieSortOptions } from "@/features/movies/lib"
+import { getPagesCount, movieSortOptions } from "@/features/movies/lib"
 import styles from "./FilteredPage.module.css"
 import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/RatingRange"
 import { GenreFilter } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilter"
 import { Button, Pagination } from "@/common/components"
 import { useMovieFilters } from "@/features/movies/hooks/useMovieFilters"
-import { TMDB_MAX_PAGE } from "@/common/constants"
 
 export const FilteredPage = () => {
   const { page, setPage } = usePageParam()
@@ -31,7 +30,7 @@ export const FilteredPage = () => {
     page,
   })
 
-  const pagesCount = Math.min(data?.total_pages ?? 0, TMDB_MAX_PAGE)
+  const pagesCount = getPagesCount(data?.total_pages)
 
   return (
     <div className={styles.page}>
