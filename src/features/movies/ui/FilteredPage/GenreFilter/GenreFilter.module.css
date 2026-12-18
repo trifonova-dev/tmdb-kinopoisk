@@ -1,0 +1,21 @@
+.genreFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genres .genreButton {
+  padding: 4px 12px;
+  font-size: 13px;
+}

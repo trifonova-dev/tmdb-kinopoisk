@@ -6,7 +6,7 @@ import styles from "./SearchPage.module.css"
 import { SearchResults } from "@/features/movies/ui/SearchPage/SearchResults/SearchResults"
 import { Pagination } from "@/common/components"
 import { usePageParam } from "@/common/hooks"
-import { TMDB_MAX_PAGE } from "@/common/constants"
+import { getPagesCount } from "@/features/movies/lib"
 
 export const SearchPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -17,7 +17,7 @@ export const SearchPage = () => {
     searchQuery ? { page, searchQuery } : skipToken,
   )
 
-  const pagesCount = Math.min(data?.total_pages ?? 0, TMDB_MAX_PAGE)
+  const pagesCount = getPagesCount(data?.total_pages)
 
   const handleSearchClear = () => {
     setSearchParams({})
@@ -26,20 +26,9 @@ export const SearchPage = () => {
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Search Movies</h1>
-      <SearchForm
-        initialQuery={searchQuery}
-        onClear={handleSearchClear}
-      />
-      <SearchResults
-        searchQuery={searchQuery}
-        isFetching={isFetching}
-        data={data}
-      />
-      <Pagination
-        currentPage={page}
-        setCurrentPage={setPage}
-        pagesCount={pagesCount}
-      />
+      <SearchForm initialQuery={searchQuery} onClear={handleSearchClear} />
+      <SearchResults searchQuery={searchQuery} isFetching={isFetching} data={data} />
+      <Pagination currentPage={page} setCurrentPage={setPage} pagesCount={pagesCount} />
     </div>
   )
 }

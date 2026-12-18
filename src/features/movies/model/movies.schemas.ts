@@ -4,7 +4,7 @@ export const movieSchema = z.object({
   id: z.number().int().nonnegative(),
   poster_path: z.string().nullable(),
   title: z.string(),
-  vote_average: z.number().nonnegative(),
+  vote_average: z.number().nonnegative().catch(0),
   backdrop_path: z.string().nullable(),
 })
 
@@ -19,6 +19,8 @@ export const genreSchema = z.object({
   id: z.number().int().nonnegative(),
   name: z.string(),
 })
+
+export const genresResponseSchema = z.object({ genres: z.array(genreSchema) })
 
 export const movieDetailsSchema = z.object({
   title: z.string(),
@@ -46,6 +48,7 @@ export type Movie = z.infer<typeof movieSchema>
 export type MoviesResponse = z.infer<typeof moviesResponseSchema>
 
 export type Genre = z.infer<typeof genreSchema>
+export type GenresResponse = z.infer<typeof genresResponseSchema>
 export type MovieDetails = z.infer<typeof movieDetailsSchema>
 
 export type CastMember = z.infer<typeof castMemberSchema>
