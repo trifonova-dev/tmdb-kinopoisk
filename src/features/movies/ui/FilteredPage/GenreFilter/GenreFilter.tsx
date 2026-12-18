@@ -4,9 +4,10 @@ import styles from "./GenreFilter.module.css"
 
 type GenreFilterProps = {
   selectedGenreIds: number[]
+  onGenreToggle: (id: number) => void
 }
 
-export const GenreFilter = ({ selectedGenreIds }: GenreFilterProps) => {
+export const GenreFilter = ({ selectedGenreIds, onGenreToggle }: GenreFilterProps) => {
   const { data } = useFetchGenresQuery()
   return (
     <div className={styles.genreFilter}>
@@ -16,6 +17,7 @@ export const GenreFilter = ({ selectedGenreIds }: GenreFilterProps) => {
           data.genres.map((genre) => (
             <Button
               key={genre.id}
+              onClick={() => onGenreToggle(genre.id)}
               variant={selectedGenreIds.includes(genre.id) ? "primary" : "secondary"}
               className={styles.genreButton}
             >

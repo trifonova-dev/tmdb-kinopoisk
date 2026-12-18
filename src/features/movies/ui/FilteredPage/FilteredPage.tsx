@@ -59,6 +59,16 @@ export const FilteredPage = () => {
     setSearchParams(newRatingParams)
   }
 
+  const handleGenreToggle = (genreId: number) => {
+    const newGenreIds = genreIds.includes(genreId)
+      ? genreIds.filter((id) => id !== genreId)
+      : [...genreIds, genreId]
+    const newGenreParams = new URLSearchParams(searchParams)
+    newGenreParams.delete("page")
+    newGenreParams.set("genres", newGenreIds.join(","))
+    setSearchParams(newGenreParams)
+  }
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Filtered movies</h1>
@@ -80,7 +90,7 @@ export const FilteredPage = () => {
             initialRatingTo={ratingTo}
             onRatingChange={handleRatingChange}
           />
-          <GenreFilter selectedGenreIds={genreIds} />
+          <GenreFilter selectedGenreIds={genreIds} onGenreToggle={handleGenreToggle} />
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
