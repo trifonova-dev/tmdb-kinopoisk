@@ -1,7 +1,12 @@
 import { useFetchFilteredMoviesQuery } from "@/features/movies/api/moviesApi"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import { usePageParam } from "@/common/hooks"
-import { getMovieSortBy, getRating, movieSortOptions } from "@/features/movies/lib"
+import {
+  getGenreIds,
+  getMovieSortBy,
+  getRating,
+  movieSortOptions,
+} from "@/features/movies/lib"
 import { useSearchParams } from "react-router"
 import type { ChangeEvent } from "react"
 import styles from "./FilteredPage.module.css"
@@ -23,11 +28,13 @@ export const FilteredPage = () => {
     defaultRating: 10,
   })
 
+  const genreIds = getGenreIds(searchParams.get("genres"))
+
   const { data } = useFetchFilteredMoviesQuery({
     sortBy,
     ratingFrom,
     ratingTo,
-    genres: "",
+    genres: genreIds.join(","),
     page,
   })
 
