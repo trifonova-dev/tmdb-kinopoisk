@@ -24,6 +24,19 @@ export const RatingRange = ({
   const [ratingFrom, setRatingFrom] = useState(initialRatingFrom)
   const [ratingTo, setRatingTo] = useState(initialRatingTo)
 
+  const [prevInitialRatingFrom, setPrevInitialRatingFrom] = useState(initialRatingFrom)
+  const [prevInitialRatingTo, setPrevInitialRatingTo] = useState(initialRatingTo)
+
+  if (
+    initialRatingFrom !== prevInitialRatingFrom ||
+    initialRatingTo !== prevInitialRatingTo
+  ) {
+    setPrevInitialRatingFrom(initialRatingFrom)
+    setPrevInitialRatingTo(initialRatingTo)
+    setRatingFrom(initialRatingFrom)
+    setRatingTo(initialRatingTo)
+  }
+
   const changeRatingWithDelay = useDebouncedCallback(onRatingChange, 200)
 
   const fillStart = ratingFrom * 10

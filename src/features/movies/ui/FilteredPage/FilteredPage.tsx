@@ -8,15 +8,17 @@ import {
   movieSortOptions,
 } from "@/features/movies/lib"
 import { useSearchParams } from "react-router"
-import type { ChangeEvent } from "react"
+import { type ChangeEvent } from "react"
 import styles from "./FilteredPage.module.css"
 import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/RatingRange"
 import { GenreFilter } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilter"
+import { Button } from "@/common/components"
 
 export const FilteredPage = () => {
   const { page } = usePageParam()
 
   const [searchParams, setSearchParams] = useSearchParams()
+
   const sortBy = getMovieSortBy(searchParams.get("sortBy"))
 
   const ratingFrom = getRating({
@@ -69,6 +71,10 @@ export const FilteredPage = () => {
     setSearchParams(newGenreParams)
   }
 
+  const handleFiltersReset = () => {
+    setSearchParams({})
+  }
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Filtered movies</h1>
@@ -91,6 +97,7 @@ export const FilteredPage = () => {
             onRatingChange={handleRatingChange}
           />
           <GenreFilter selectedGenreIds={genreIds} onGenreToggle={handleGenreToggle} />
+          <Button onClick={handleFiltersReset}>Reset filters</Button>
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
