@@ -1,5 +1,6 @@
 import { type ChangeEvent, useState } from "react"
 import styles from "./RatingRange.module.css"
+import { useDebouncedCallback } from "@/common/hooks"
 
 const sliderProps = {
   className: styles.slider,
@@ -23,6 +24,8 @@ export const RatingRange = ({
   const [ratingFrom, setRatingFrom] = useState(initialRatingFrom)
   const [ratingTo, setRatingTo] = useState(initialRatingTo)
 
+  const changeRatingWithDelay = useDebouncedCallback(onRatingChange, 200)
+
   const fillStart = ratingFrom * 10
   const fillWidth = (ratingTo - ratingFrom) * 10
 
@@ -31,7 +34,7 @@ export const RatingRange = ({
   ) => {
     const newRatingFrom = Math.min(Number(event.target.value), ratingTo)
     setRatingFrom(newRatingFrom)
-    onRatingChange({ ratingFrom: newRatingFrom, ratingTo })
+    changeRatingWithDelay({ ratingFrom: newRatingFrom, ratingTo })
   }
 
   const handleRatingToChange = (
@@ -39,7 +42,7 @@ export const RatingRange = ({
   ) => {
     const newRatingTo = Math.max(Number(event.target.value), ratingFrom)
     setRatingTo(newRatingTo)
-    onRatingChange({ ratingFrom, ratingTo: newRatingTo })
+    changeRatingWithDelay({ ratingFrom, ratingTo: newRatingTo })
   }
 
   return (
