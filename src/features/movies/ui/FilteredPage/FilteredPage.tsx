@@ -5,11 +5,12 @@ import { movieSortOptions } from "@/features/movies/lib"
 import styles from "./FilteredPage.module.css"
 import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/RatingRange"
 import { GenreFilter } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilter"
-import { Button } from "@/common/components"
+import { Button, Pagination } from "@/common/components"
 import { useMovieFilters } from "@/features/movies/hooks/useMovieFilters"
+import { TMDB_MAX_PAGE } from "@/common/constants"
 
 export const FilteredPage = () => {
-  const { page } = usePageParam()
+  const { page, setPage } = usePageParam()
 
   const {
     sortBy,
@@ -29,6 +30,8 @@ export const FilteredPage = () => {
     genres: genreIds.join(","),
     page,
   })
+
+  const pagesCount = Math.min(data?.total_pages ?? 0, TMDB_MAX_PAGE)
 
   return (
     <div className={styles.page}>
@@ -56,6 +59,11 @@ export const FilteredPage = () => {
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
+          <Pagination
+            currentPage={page}
+            setCurrentPage={setPage}
+            pagesCount={pagesCount}
+          />
         </section>
       </div>
     </div>
