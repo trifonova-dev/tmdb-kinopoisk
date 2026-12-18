@@ -1,6 +1,6 @@
-import { type ChangeEvent, useState } from "react"
+import { type ChangeEvent } from "react"
 import styles from "./RatingRange.module.css"
-import { useDebouncedCallback } from "@/common/hooks"
+import { useDebouncedCallback, useSyncedState } from "@/common/hooks"
 
 const sliderProps = {
   className: styles.slider,
@@ -21,21 +21,8 @@ export const RatingRange = ({
   initialRatingFrom,
   onRatingChange,
 }: RatingRangeProps) => {
-  const [ratingFrom, setRatingFrom] = useState(initialRatingFrom)
-  const [ratingTo, setRatingTo] = useState(initialRatingTo)
-
-  const [prevInitialRatingFrom, setPrevInitialRatingFrom] = useState(initialRatingFrom)
-  const [prevInitialRatingTo, setPrevInitialRatingTo] = useState(initialRatingTo)
-
-  if (
-    initialRatingFrom !== prevInitialRatingFrom ||
-    initialRatingTo !== prevInitialRatingTo
-  ) {
-    setPrevInitialRatingFrom(initialRatingFrom)
-    setPrevInitialRatingTo(initialRatingTo)
-    setRatingFrom(initialRatingFrom)
-    setRatingTo(initialRatingTo)
-  }
+  const [ratingFrom, setRatingFrom] = useSyncedState(initialRatingFrom)
+  const [ratingTo, setRatingTo] = useSyncedState(initialRatingTo)
 
   const changeRatingWithDelay = useDebouncedCallback(onRatingChange, 200)
 
