@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router"
 import type { ChangeEvent } from "react"
 import styles from "./FilteredPage.module.css"
 import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/RatingRange"
+import { GenreFilter } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilter"
 
 export const FilteredPage = () => {
   const { page } = usePageParam()
@@ -72,6 +73,7 @@ export const FilteredPage = () => {
             initialRatingTo={ratingTo}
             onRatingChange={handleRatingChange}
           />
+          <GenreFilter />
         </aside>
         <section className={styles.results}>
           {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
