@@ -2,6 +2,8 @@ import { baseApi } from "@/app/baseApi"
 import {
   type CreditsResponse,
   creditsResponseSchema,
+  type GenresResponse,
+  genresResponseSchema,
   type MovieDetails,
   movieDetailsSchema,
   type MoviesResponse,
@@ -15,15 +17,16 @@ import type {
 
 export const moviesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
-    fetchMoviesByCategory: build.query<
-      MoviesResponse,
-      FetchMoviesByCategoryArgs
-    >({
+    fetchMoviesByCategory: build.query<MoviesResponse, FetchMoviesByCategoryArgs>({
       query: ({ category, page }) => ({
         url: `/movie/${category}`,
         params: { page },
       }),
       responseSchema: moviesResponseSchema,
+    }),
+    fetchGenres: build.query<GenresResponse, void>({
+      query: () => ({ url: `/genre/movie/list` }),
+      responseSchema: genresResponseSchema,
     }),
     searchMovies: build.query<MoviesResponse, SearchMoviesArgs>({
       query: ({ searchQuery, page }) => ({
@@ -32,10 +35,7 @@ export const moviesApi = baseApi.injectEndpoints({
       }),
       responseSchema: moviesResponseSchema,
     }),
-    fetchFilteredMovies: build.query<
-      MoviesResponse,
-      FetchFilteredMoviesArgs
-    >({
+    fetchFilteredMovies: build.query<MoviesResponse, FetchFilteredMoviesArgs>({
       query: ({ sortBy, page, genres, ratingFrom, ratingTo }) => ({
         url: `/discover/movie`,
         params: {
@@ -75,4 +75,5 @@ export const {
   useFetchSimilarMoviesQuery,
   useSearchMoviesQuery,
   useFetchFilteredMoviesQuery,
+  useFetchGenresQuery,
 } = moviesApi

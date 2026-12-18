@@ -20,6 +20,8 @@ export const genreSchema = z.object({
   name: z.string(),
 })
 
+export const genresResponseSchema = z.object({ genres: z.array(genreSchema) })
+
 export const movieDetailsSchema = z.object({
   title: z.string(),
   poster_path: z.string().nullable(),
@@ -46,6 +48,7 @@ export type Movie = z.infer<typeof movieSchema>
 export type MoviesResponse = z.infer<typeof moviesResponseSchema>
 
 export type Genre = z.infer<typeof genreSchema>
+export type GenresResponse = z.infer<typeof genresResponseSchema>
 export type MovieDetails = z.infer<typeof movieDetailsSchema>
 
 export type CastMember = z.infer<typeof castMemberSchema>
