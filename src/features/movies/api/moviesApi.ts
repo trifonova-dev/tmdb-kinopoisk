@@ -14,6 +14,7 @@ import type {
   FetchMoviesByCategoryArgs,
   SearchMoviesArgs,
 } from "@/features/movies/api/moviesApi.types"
+import { withZodCatch } from "@/common/utils"
 
 export const moviesApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -22,18 +23,18 @@ export const moviesApi = baseApi.injectEndpoints({
         url: `/movie/${category}`,
         params: { page },
       }),
-      responseSchema: moviesResponseSchema,
+      ...withZodCatch(moviesResponseSchema),
     }),
     fetchGenres: build.query<GenresResponse, void>({
       query: () => ({ url: `/genre/movie/list` }),
-      responseSchema: genresResponseSchema,
+      ...withZodCatch(genresResponseSchema),
     }),
     searchMovies: build.query<MoviesResponse, SearchMoviesArgs>({
       query: ({ searchQuery, page }) => ({
         url: `/search/movie`,
         params: { page, query: searchQuery },
       }),
-      responseSchema: moviesResponseSchema,
+      ...withZodCatch(moviesResponseSchema),
     }),
     fetchFilteredMovies: build.query<MoviesResponse, FetchFilteredMoviesArgs>({
       query: ({ sortBy, page, genres, ratingFrom, ratingTo }) => ({
@@ -46,25 +47,25 @@ export const moviesApi = baseApi.injectEndpoints({
           page,
         },
       }),
-      responseSchema: moviesResponseSchema,
+      ...withZodCatch(moviesResponseSchema),
     }),
     fetchMovieDetails: build.query<MovieDetails, string>({
       query: (movieId) => ({
         url: `/movie/${movieId}`,
       }),
-      responseSchema: movieDetailsSchema,
+      ...withZodCatch(movieDetailsSchema),
     }),
     fetchMovieCredits: build.query<CreditsResponse, string>({
       query: (movieId) => ({
         url: `/movie/${movieId}/credits`,
       }),
-      responseSchema: creditsResponseSchema,
+      ...withZodCatch(creditsResponseSchema),
     }),
     fetchSimilarMovies: build.query<MoviesResponse, string>({
       query: (movieId) => ({
         url: `/movie/${movieId}/similar`,
       }),
-      responseSchema: moviesResponseSchema,
+      ...withZodCatch(moviesResponseSchema),
     }),
   }),
 })
