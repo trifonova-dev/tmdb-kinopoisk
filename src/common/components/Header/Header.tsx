@@ -3,10 +3,11 @@ import logo from "@/assets/logoTMDB.svg"
 import { Path } from "@/common/routing/paths"
 import styles from "./Header.module.css"
 import { changeThemeModeAC, selectThemeMode } from "@/app/app-slice"
-import { useAppDispatch, useAppSelector } from "@/common/hooks"
+import { useAppDispatch, useAppSelector, useGlobalLoading } from "@/common/hooks"
 import { Button } from "@/common/components/Button/Button"
 import sunIcon from "@/assets/sun.svg"
 import moonIcon from "@/assets/moon.svg"
+import { LinearProgress } from "@/common/components/LinearProgress/LinearProgress"
 
 const navItems = [
   { path: Path.MainPage, title: "Main" },
@@ -19,6 +20,8 @@ const navItems = [
 export const Header = () => {
   const dispatch = useAppDispatch()
   const themeMode = useAppSelector(selectThemeMode)
+
+  const isGlobalLoading = useGlobalLoading()
 
   const changeThemeModeHandler = () => {
     const newThemeMode = themeMode === "dark" ? "light" : "dark"
@@ -59,6 +62,7 @@ export const Header = () => {
           </Button>
         </div>
       </div>
+      {isGlobalLoading && <LinearProgress />}
     </header>
   )
 }
