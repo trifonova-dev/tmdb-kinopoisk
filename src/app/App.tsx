@@ -4,6 +4,7 @@ import { Footer } from "@/common/components/Footer/Footer"
 import { useAppSelector } from "@/common/hooks"
 import { selectThemeMode } from "@/app/app-slice"
 import styles from "./App.module.css"
+import { ToastContainer } from "react-toastify"
 
 export const App = () => {
   const themeMode = useAppSelector(selectThemeMode)
@@ -12,6 +13,7 @@ export const App = () => {
       <Header />
       <Routing />
       <Footer />
+      <ToastContainer />
     </div>
   )
 }
