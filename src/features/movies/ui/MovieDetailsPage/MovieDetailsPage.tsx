@@ -10,14 +10,35 @@ import { Button } from "@/common/components"
 
 export const MovieDetailsPage = () => {
   const { movieId } = useParams()
-  const { data } = useFetchMovieDetailsQuery(movieId ?? skipToken)
+  const { data, error } = useFetchMovieDetailsQuery(movieId ?? skipToken)
   const navigate = useNavigate()
 
   const handleBackClick = () => {
     navigate(-1)
   }
+  const isNotFound = error && "status" in error && error.status === 404
+
+  if (error) {
+    return (
+      <div className={styles.errorState}>
+        <p className={styles.errorMessage}>
+          {isNotFound
+            ? "Sorry...Movie not found..."
+            : "Failed to load the movie. Try again later."}
+        </p>
+        <Button
+          onClick={handleBackClick}
+          className={styles.errorMessage}
+          variant="primary"
+        >
+          ← Back
+        </Button>
+      </div>
+    )
+  }
 
   if (!data || !movieId) return <p>Loading...</p>
+
   const posterUrl = getImageUrl({
     path: data.poster_path,
     width: "w780",
@@ -25,18 +46,10 @@ export const MovieDetailsPage = () => {
 
   return (
     <div className={styles.page}>
-      <Button
-        onClick={handleBackClick}
-        className={styles.back}
-        variant="secondary"
-      >
+      <Button onClick={handleBackClick} className={styles.back} variant="secondary">
         ← Back
       </Button>
-      <img
-        src={posterUrl}
-        alt={data.title}
-        className={styles.poster}
-      />
+      <img src={posterUrl} alt={data.title} className={styles.poster} />
       <div className={styles.info}>
         <h1 className={styles.title}>{data.title}</h1>
 
