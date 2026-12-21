@@ -4,16 +4,14 @@ import { Link } from "react-router"
 import { Path } from "@/common/routing"
 import styles from "./MoviesSection.module.css"
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
+import { MoviesGridSkeleton } from "@/features/movies/ui/MoviesGrid/MoviesGridSkeleton/MoviesGridSkeleton"
 
 export type MoviesSectionProps = {
   title: string
   category: MovieCategory
 }
 
-export const MoviesSection = ({
-  title,
-  category,
-}: MoviesSectionProps) => {
+export const MoviesSection = ({ title, category }: MoviesSectionProps) => {
   const { data } = useFetchMoviesByCategoryQuery({
     category,
     page: 1,
@@ -28,11 +26,7 @@ export const MoviesSection = ({
           View More
         </Link>
       </div>
-      {data ? (
-        <MoviesGrid movies={data.results.slice(0, 6)} />
-      ) : (
-        <span>Loading...</span>
-      )}
+      {data ? <MoviesGrid movies={data.results.slice(0, 6)} /> : <MoviesGridSkeleton />}
     </section>
   )
 }

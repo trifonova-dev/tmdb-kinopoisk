@@ -7,6 +7,7 @@ import { RatingBadge } from "@/features/movies/ui/RatingBadge/RatingBadge"
 import { MovieCast } from "@/features/movies/ui/MovieDetailsPage/MovieCast/MovieCast"
 import { SimilarMovies } from "@/features/movies/ui/MovieDetailsPage/SimilarMovies/SimilarMovies"
 import { Button } from "@/common/components"
+import { MovieDetailsSkeleton } from "@/features/movies/ui/MovieDetailsPage/MovieDetailsSkeleton/MovieDetailsSkeleton"
 
 export const MovieDetailsPage = () => {
   const { movieId } = useParams()
@@ -37,7 +38,7 @@ export const MovieDetailsPage = () => {
     )
   }
 
-  if (!data || !movieId) return <p>Loading...</p>
+  if (!data || !movieId) return <MovieDetailsSkeleton />
 
   const posterUrl = getImageUrl({
     path: data.poster_path,

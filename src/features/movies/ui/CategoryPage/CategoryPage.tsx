@@ -5,6 +5,7 @@ import { getMovieCategory, getPagesCount, movieCategories } from "@/features/mov
 import { MoviesGrid } from "@/features/movies/ui/MoviesGrid/MoviesGrid"
 import styles from "./CategoryPage.module.css"
 import { usePageParam } from "@/common/hooks"
+import { MoviesGridSkeleton } from "@/features/movies/ui/MoviesGrid/MoviesGridSkeleton/MoviesGridSkeleton"
 
 export const CategoryPage = () => {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -37,7 +38,11 @@ export const CategoryPage = () => {
         ))}
       </div>
       <h1 className={styles.title}>{categoryTitle}</h1>
-      {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
+      {data ? (
+        <MoviesGrid movies={data.results} />
+      ) : (
+        <MoviesGridSkeleton cardsCount={20} />
+      )}
       <Pagination currentPage={page} setCurrentPage={setPage} pagesCount={pagesCount} />
     </div>
   )
