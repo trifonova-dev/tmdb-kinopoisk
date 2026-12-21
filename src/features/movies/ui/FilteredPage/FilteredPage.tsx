@@ -7,6 +7,7 @@ import { RatingRange } from "@/features/movies/ui/FilteredPage/RatingRange/Ratin
 import { GenreFilter } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilter"
 import { Button, Pagination } from "@/common/components"
 import { useMovieFilters } from "@/features/movies/hooks/useMovieFilters"
+import { MoviesGridSkeleton } from "@/features/movies/ui/MoviesGrid/MoviesGridSkeleton/MoviesGridSkeleton"
 
 export const FilteredPage = () => {
   const { page, setPage } = usePageParam()
@@ -57,7 +58,11 @@ export const FilteredPage = () => {
           <Button onClick={resetFilters}>Reset filters</Button>
         </aside>
         <section className={styles.results}>
-          {data ? <MoviesGrid movies={data.results} /> : <span>Loading...</span>}
+          {data ? (
+            <MoviesGrid movies={data.results} />
+          ) : (
+            <MoviesGridSkeleton cardsCount={20} />
+          )}
           <Pagination
             currentPage={page}
             setCurrentPage={setPage}
