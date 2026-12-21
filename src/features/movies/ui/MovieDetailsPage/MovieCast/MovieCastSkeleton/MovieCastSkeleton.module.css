@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  gap: 24px;
+  overflow: hidden;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.item .photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.item .name {
+  width: 110px;
+  height: 16px;
+}
+
+.item .character {
+  width: 80px;
+  height: 14px;
+}
