@@ -1,5 +1,5 @@
 import { Routing } from "@/common/routing"
-import { Header } from "@/common/components"
+import { Header, ScrollToTop } from "@/common/components"
 import { Footer } from "@/common/components/Footer/Footer"
 import { useAppSelector } from "@/common/hooks"
 import { selectThemeMode } from "@/app/app-slice"
@@ -10,6 +10,7 @@ export const App = () => {
   const themeMode = useAppSelector(selectThemeMode)
   return (
     <div data-theme={themeMode} className={styles.app}>
+      <ScrollToTop />
       <Header />
       <Routing />
       <Footer />
