@@ -7,6 +7,16 @@ export const Footer = () => {
       <p className={styles.notice}>
         This product uses the TMDB API but is not endorsed or certified by TMDB.
       </p>
+      <div className={styles.links}>
+        <a
+          href="https://github.com/trifonova-dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.link}
+        >
+          GitHub
+        </a>
+      </div>
     </footer>
   )
 }
