@@ -3,6 +3,7 @@ import { useState } from "react"
 import { getImageUrl } from "@/features/movies/lib"
 import styles from "./WelcomeSection.module.css"
 import { SearchForm } from "@/features/movies/ui"
+import { WelcomeSectionSkeleton } from "@/features/movies/ui/MainPage/WelcomeSection/WelcomeSectionSkeleton/WelcomeSectionSkeleton"
 
 export const WelcomeSection = () => {
   const { data } = useFetchMoviesByCategoryQuery({
@@ -19,20 +20,16 @@ export const WelcomeSection = () => {
     ? getImageUrl({ path: randomMovie.backdrop_path, width: "w1280" })
     : undefined
 
+  if (!data) return <WelcomeSectionSkeleton />
+
   return (
     <section
       className={styles.welcome}
-      style={
-        backdropUrl
-          ? { backgroundImage: `url(${backdropUrl})` }
-          : undefined
-      }
+      style={backdropUrl ? { backgroundImage: `url(${backdropUrl})` } : undefined}
     >
       <div className={styles.content}>
         <h1 className={styles.title}>Welcome</h1>
-        <p className={styles.subtitle}>
-          Browse highlighted titles from TMDB
-        </p>
+        <p className={styles.subtitle}>Browse highlighted titles from TMDB</p>
         <SearchForm />
       </div>
     </section>
