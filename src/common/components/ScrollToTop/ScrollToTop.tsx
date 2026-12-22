@@ -2,11 +2,11 @@ import { useEffect } from "react"
 import { useLocation } from "react-router"
 
 export const ScrollToTop = () => {
-  const { pathname, search } = useLocation()
+  const { pathname, search: urlParams } = useLocation()
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [pathname, search])
+  }, [pathname, urlParams])
 
   return null
 }
