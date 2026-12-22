@@ -20,50 +20,12 @@
   align-items: start;
 }
 
-.filters {
-  position: sticky;
-  top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: 20px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background-color: var(--color-surface);
-}
-
 .results {
   min-width: 0;
-}
-.filters h2 {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.field {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.select {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  font-size: 14px;
 }
 
 @media (max-width: 768px) {
   .layout {
     grid-template-columns: 1fr;
-  }
-
-  .filters {
-    position: static;
   }
 }
