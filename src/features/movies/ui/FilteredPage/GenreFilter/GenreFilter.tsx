@@ -1,6 +1,7 @@
 import { useFetchGenresQuery } from "@/features/movies/api/moviesApi"
 import { Button } from "@/common/components"
 import styles from "./GenreFilter.module.css"
+import { GenreFilterSkeleton } from "@/features/movies/ui/FilteredPage/GenreFilter/GenreFilterSkeleton/GenreFilterSkeleton"
 
 type GenreFilterProps = {
   selectedGenreIds: number[]
@@ -25,7 +26,7 @@ export const GenreFilter = ({ selectedGenreIds, onGenreToggle }: GenreFilterProp
             </Button>
           ))
         ) : (
-          <span>Loading...</span>
+          <GenreFilterSkeleton />
         )}
       </div>
     </div>

@@ -1,0 +1,11 @@
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genres .genre {
+  width: 80px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+}
