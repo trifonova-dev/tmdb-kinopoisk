@@ -5,8 +5,6 @@
 A web application for searching and browsing movie information. Data is provided by
 the [TMDB API](https://developer.themoviedb.org/docs).
 
-> Work in progress.
-
 ## Tech Stack
 
 - React
@@ -15,6 +13,8 @@ the [TMDB API](https://developer.themoviedb.org/docs).
 - React Router
 - Zod
 - CSS Modules
+- React Toastify
+- React Loading Skeleton
 - Vite
 
 ## Features
@@ -27,6 +27,9 @@ the [TMDB API](https://developer.themoviedb.org/docs).
 - Movie details page: overview, cast, similar movies
 - Dark and light theme
 - Error handling, loaders and skeletons
+- Sorting, filters, category, page and search query are stored in the URL: they survive reload and can be shared by link
+- Rating range slider with 200 ms debounce
+- Responsive layout
 
 ## Getting Started
 
@@ -58,4 +61,4 @@ the [TMDB API](https://developer.themoviedb.org/docs).
    pnpm dev
    ```
 
-Data courtesy of [TMDB](https://www.themoviedb.org/).
+This product uses the TMDB API but is not endorsed or certified by TMDB.
