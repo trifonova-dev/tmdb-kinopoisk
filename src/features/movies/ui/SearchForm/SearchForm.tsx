@@ -9,26 +9,19 @@ export type SearchFormProps = {
   onClear?: () => void
 }
 
-export const SearchForm = ({
-  initialQuery = "",
-  onClear,
-}: SearchFormProps) => {
+export const SearchForm = ({ initialQuery = "", onClear }: SearchFormProps) => {
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const navigate = useNavigate()
 
   const encodedQuery = encodeURIComponent(searchQuery.trim())
   const searchPageUrl = `${Path.SearchPage}?query=${encodedQuery}`
 
-  const handleSearchSubmit = (
-    event: SubmitEvent<HTMLFormElement>,
-  ) => {
+  const handleSearchSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     navigate(searchPageUrl)
   }
 
-  const handleSearchChange = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleSearchChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(event.target.value)
     if (event.target.value === "") onClear?.()
   }
@@ -42,7 +35,6 @@ export const SearchForm = ({
         placeholder="Search for a movie"
         className={styles.searchInput}
       />
-
       <Button type="submit" disabled={searchQuery.trim() === ""}>
         Search
       </Button>
