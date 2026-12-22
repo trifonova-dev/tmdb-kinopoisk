@@ -1,20 +1,43 @@
 .pagination {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 .pageButton {
-    min-width: 40px;
-    height: 40px;
-    padding: 0 12px;
-    border: 1px solid rgba(127, 127, 127, 0.6);
-    border-radius: var(--radius-pill);
-    background-color: rgba(127, 127, 127, 0.1);
-    color: var(--color-text);
-    font-size: 14px;
-    font-weight: 600;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(127, 127, 127, 0.6);
+  border-radius: var(--radius-pill);
+  background-color: rgba(127, 127, 127, 0.1);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.pageButton:hover:enabled {
+  border-color: var(--color-primary, #01b4e4);
+  color: var(--color-primary, #01b4e4);
+}
+
+.pageButtonActive {
+  border-color: var(--color-primary, #01b4e4);
+  background-color: var(--color-primary, #01b4e4);
+  color: #ffffff;
+  cursor: default;
+}
+
+.ellipsis {
+  min-width: 24px;
+  text-align: center;
+  color: var(--color-text-muted);
 }

@@ -13,13 +13,14 @@ export const WelcomeSectionSkeleton = () => {
           <Skeleton className={styles.subtitle} />
 
           <div className={styles.search}>
-            <Skeleton className={styles.input} />
+            <Skeleton
+              className={styles.input}
+              containerClassName={styles.inputContainer}
+            />
             <Skeleton className={styles.button} />
           </div>
         </div>
       </section>
-
-      <Skeleton className={styles.backdrop} containerClassName={styles.inputContainer} />
     </SkeletonTheme>
   )
 }

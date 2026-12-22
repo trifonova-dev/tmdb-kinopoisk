@@ -16,13 +16,12 @@
   max-width: 560px;
 }
 
-.title {
+.content .title {
   width: 220px;
   height: 44px;
   border-radius: 8px;
 }
-
-.subtitle {
+.content .subtitle {
   width: 320px;
   height: 22px;
   border-radius: 6px;
@@ -38,15 +37,15 @@
   flex: 1;
 }
 
-.input {
+.search .input {
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
 }
 
-.button {
+.search .button {
   width: 100px;
   height: 44px;
-  border-radius: 8px;
+  border-radius: var(--radius-pill);
 }
 
 @media (max-width: 600px) {
@@ -54,7 +53,7 @@
     padding: 32px 24px;
   }
 
-  .subtitle {
+  .content.subtitle {
     width: 100%;
   }
 }
