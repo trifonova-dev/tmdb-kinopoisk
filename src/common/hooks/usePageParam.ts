@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router"
 
 export const usePageParam = () => {
   const [searchParams, setSearchParams] = useSearchParams()
+
   const page = getPageNumber(searchParams.get("page"))
 
   const setPage = (newPage: number) => {
