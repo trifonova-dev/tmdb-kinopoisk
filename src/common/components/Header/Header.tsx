@@ -23,7 +23,7 @@ export const Header = () => {
 
   const isGlobalLoading = useGlobalLoading()
 
-  const changeThemeModeHandler = () => {
+  const handleThemeToggle = () => {
     const newThemeMode = themeMode === "dark" ? "light" : "dark"
 
     dispatch(changeThemeModeAC({ themeMode: newThemeMode }))
@@ -39,7 +39,7 @@ export const Header = () => {
         <nav className={styles.nav}>
           <ul className={styles.list}>
             {navItems.map((item) => (
-              <li key={item.title}>
+              <li key={item.path}>
                 <NavLink
                   to={item.path}
                   className={({ isActive }) =>
@@ -53,7 +53,7 @@ export const Header = () => {
           </ul>
         </nav>
         <div className={styles.themeToggle}>
-          <Button variant={"icon"} onClick={changeThemeModeHandler}>
+          <Button variant={"icon"} onClick={handleThemeToggle}>
             {themeMode === "dark" ? (
               <img src={sunIcon} alt={"Light theme"} />
             ) : (
